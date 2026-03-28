@@ -1,0 +1,13 @@
+Options -Indexes
+RewriteEngine On
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Cache satellite tiles
+<FilesMatch "\.(png|jpg|jpeg)$">
+  Header set Cache-Control "max-age=3600"
+</FilesMatch>
